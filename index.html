@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>เลือกชุดแนวข้อสอบเข้า ม.1 • ชาลิตา และ ชามิล</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f7ff 0%, #f8fafc 55%, #eefaf3 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            padding: 24px 16px 52px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==================== หน้าเลือกผู้ใช้งาน ==================== */
+        .landing-wrapper {
+            max-width: 780px;
+            margin: 36px auto 0;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 34px 28px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .landing-tag {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .landing-title {
+            font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+            color: #0f172a;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .landing-desc {
+            color: #64748b;
+            font-size: 1rem;
+            line-height: 1.65;
+            max-width: 580px;
+            margin: 0 auto 28px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .profile-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px 20px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.07);
+        }
+
+        .profile-card.chalita:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .profile-card.shamil:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .chalita .profile-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .shamil .profile-badge {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .profile-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .profile-info {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .profile-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 18px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .chalita .profile-btn {
+            background: #2563eb;
+        }
+
+        .chalita .profile-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .shamil .profile-btn {
+            background: #16a34a;
+        }
+
+        .shamil .profile-btn:hover {
+            background: #15803d;
+        }
+
+        .top-switch-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .btn-back-home {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1.5px solid #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-back-home:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .active-user-pill {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #334155;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 7px 14px;
+            border-radius: 999px;
+        }
+
+        /* ==================== สไตล์ชุดข้อสอบชาลิตา (60 ข้อ) ==================== */
+        .chalita-view .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        .chalita-view .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .chalita-view .badge {
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .chalita-view .badge.science { background: #dcfce7; color: #15803d; }
+        .chalita-view .badge.islamic { background: #fef3c7; color: #b45309; }
+
+        .chalita-view .progress-text {
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .chalita-view .question-box {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 22px;
+            line-height: 1.65;
+        }
+
+        .chalita-view .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chalita-view .option-btn {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 13px 20px;
+            text-align: left;
+            font-size: 1.03rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .chalita-view .option-btn:hover:not(:disabled) {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .chalita-view .option-btn.wrong {
+            border-color: #dc2626;
+            background: #fef2f2;
+            color: #dc2626;
+            cursor: not-allowed;
+        }
+
+        .chalita-view .option-btn.correct {
+            border-color: #16a34a;
+            background: #f0fdf4;
+            color: #16a34a;
+            font-weight: 600;
+        }
+
+        .chalita-view .explanation-box {
+            display: none;
+            margin-top: 22px;
+            padding: 18px 20px;
+            background: #f0fdf4;
+            border-left: 5px solid #16a34a;
+            border-radius: 8px;
+        }
+
+        .chalita-view .explanation-box h4 {
+            color: #16a34a;
+            margin-bottom: 8px;
+            font-size: 1.08rem;
+        }
+
+        .chalita-view .explanation-box p {
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        .chalita-view .finish-banner {
+            display: none;
+            margin-top: 22px;
+            padding: 20px;
+            background: #fffbeb;
+            border: 2px solid #f59e0b;
+            border-radius: 12px;
+            color: #78350f;
+            line-height: 1.7;
+        }
+
+        .chalita-view .finish-banner h3 {
+            color: #b45309;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .chalita-view .nav-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chalita-view .btn-nav {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .chalita-view .btn-nav:hover { background: #1d4ed8; }
+        .chalita-view .btn-nav:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        .chalita-view .jump-select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            max-width: 100%;
+            background: #ffffff;
+        }
+
+        /* ==================== สไตล์ชุดข้อสอบชามิล (80 ข้อ) ==================== */
+        .shamil-view .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .shamil-view .header-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px 26px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        .shamil-view .badge-pill {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .shamil-view h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.45rem, 3.2vw, 2rem);
+            color: #0f172a;
+            line-height: 1.3;
+        }
+
+        .shamil-view .subtitle {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.98rem;
+        }
+
+        .shamil-view .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .shamil-view .filter-btn {
+            border: 1.5px solid #e2e8f0;
+            background: #fff;
+            color: #1e293b;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .shamil-view .filter-btn:hover {
+            border-color: #16a34a;
+            background: #f0fdf4;
+        }
+
+        .shamil-view .filter-btn.active {
+            background: #16a34a;
+            color: #fff;
+            border-color: #16a34a;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        }
+
+        .shamil-view .progress-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 22px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        .shamil-view .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .shamil-view .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .shamil-view .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .shamil-view .question-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .shamil-view .q-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .shamil-view .q-num {
+            font-weight: 700;
+            color: #2563eb;
+            font-size: 1rem;
+        }
+
+        .shamil-view .q-subject {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .shamil-view .q-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            line-height: 1.65;
+            margin: 0 0 20px;
+            color: #0f172a;
+            white-space: pre-line;
+        }
+
+        .shamil-view .choices {
+            display: grid;
+            gap: 12px;
+        }
+
+        .shamil-view .choice-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 1rem;
+            line-height: 1.45;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .shamil-view .choice-btn:hover:not(:disabled) {
+            border-color: #2563eb;
+            background: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .shamil-view .choice-label {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .shamil-view .choice-btn.wrong {
+            border-color: #dc2626;
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .shamil-view .choice-btn.wrong .choice-label {
+            background: #dc2626;
+            color: #fff;
+        }
+
+        .shamil-view .choice-btn.correct {
+            border-color: #16a34a;
+            background: #f0fdf4;
+            color: #14532d;
+            font-weight: 500;
+        }
+
+        .shamil-view .choice-btn.correct .choice-label {
+            background: #16a34a;
+            color: #fff;
+        }
+
+        .shamil-view .feedback-box {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            display: none;
+            line-height: 1.6;
+            font-size: 0.98rem;
+        }
+
+        .shamil-view .feedback-box.error {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .shamil-view .feedback-box.success {
+            display: block;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #14532d;
+        }
+
+        .shamil-view .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .shamil-view .btn {
+            font-size: 0.98rem;
+            font-weight: 600;
+            padding: 11px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .shamil-view .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .shamil-view .btn-secondary:hover:not(:disabled) {
+            background: #cbd5e1;
+        }
+
+        .shamil-view .btn-primary {
+            background: #16a34a;
+            color: #fff;
+        }
+
+        .shamil-view .btn-primary:hover:not(:disabled) {
+            background: #15803d;
+        }
+
+        .shamil-view .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .shamil-view .summary-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px 26px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .shamil-view .summary-card.show {
+            display: block;
+        }
+
+        .shamil-view .summary-title {
+            font-size: 1.5rem;
+            margin: 0 0 10px;
+            color: #0f172a;
+        }
+
+        .shamil-view .summary-msg {
+            color: #64748b;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            max-width: 640px;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== หน้าเลือกผู้ใช้งาน ==================== -->
+    <section id="landingScreen" class="landing-wrapper">
+        <div class="landing-tag">รวมแนวข้อสอบเข้า ม.1 • ลิงก์เดียวใช้งานได้ทันที</div>
+        <h1 class="landing-title">เลือกชุดข้อสอบของคุณ</h1>
+        <p class="landing-desc">
+            กรุณาเลือกชื่อของตัวเองด้านล่างเพื่อเปิดชุดข้อสอบที่จัดเตรียมไว้เฉพาะบุคคล
+        </p>
+
+        <div class="profile-grid">
+            <div class="profile-card chalita">
+                <div>
+                    <span class="profile-badge">ชุดของ ชาลิตา (60 ข้อ)</span>
+                    <div class="profile-name">ชาลิตา</div>
+                    <p class="profile-info">
+                        แนวข้อสอบเข้า ม.1 (ฉบับแก้ไขแล้ว 60 ข้อ)<br />
+                        วิชา: คณิตศาสตร์พื้นฐาน • วิทยาศาสตร์พื้นฐาน • อิสลามศึกษา
+                    </p>
+                </div>
+                <button type="button" class="profile-btn" onclick="openUserQuiz('chalita')">
+                    เข้าทำข้อสอบของ ชาลิตา →
+                </button>
+            </div>
+
+            <div class="profile-card shamil">
+                <div>
+                    <span class="profile-badge">ชุดของ ชามิล (80 ข้อ)</span>
+                    <div class="profile-name">ชามิล</div>
+                    <p class="profile-info">
+                        แนวข้อสอบเข้า ม.1 ข้อเขียนแบบปรนัย (ช่วงเช้า) 80 ข้อ<br />
+                        วิชา: คณิตศาสตร์ • วิทยาศาสตร์ • ภาษาอังกฤษ • อิสลามศึกษา
+                    </p>
+                </div>
+                <button type="button" class="profile-btn" onclick="openUserQuiz('shamil')">
+                    เข้าทำข้อสอบของ ชามิล →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ส่วนข้อสอบของชาลิตา ==================== -->
+    <section id="chalitaSection" class="chalita-view hidden">
+        <div class="container">
+            <div class="top-switch-bar">
+                <button type="button" class="btn-back-home" onclick="backToLanding()">← เปลี่ยนผู้ใช้งาน</button>
+                <span class="active-user-pill">กำลังใช้งาน: ชาลิตา (60 ข้อ)</span>
+            </div>
+
+            <div class="header">
+                <span id="chalita-subject-badge" class="badge">วิชา: คณิตศาสตร์พื้นฐาน</span>
+                <span id="chalita-progress-text" class="progress-text">ข้อที่ 1 / 60</span>
+            </div>
+
+            <div id="chalita-question-text" class="question-box">กำลังโหลดโจทย์...</div>
+
+            <div id="chalita-options-container" class="options-grid"></div>
+
+            <div id="chalita-explanation-box" class="explanation-box">
+                <h4>ถูกต้อง! คำอธิบายเฉลย:</h4>
+                <p id="chalita-explanation-text"></p>
+            </div>
+
+            <div id="chalita-finish-banner" class="finish-banner">
+                <h3>เก่งมาก! อ่านดุอาและทำข้อสอบให้ได้นะ</h3>
+                <p>คุณทำข้อสอบครบทุกข้อเรียบร้อยแล้ว ขอให้อัลลอฮ์ทรงประทานความเข้าใจ ความจำที่ดี และความสำเร็จในการสอบเข้า ม.1 นะครับ ("ร็อบบี ซิดนี อิลมา วัรซุกนี ฟะฮ์มา" - โอ้พระเจ้าของฉัน โปรดเพิ่มพูนความรู้แก่ฉัน และโปรดประทานความเข้าใจแก่ฉัน)</p>
+            </div>
+
+            <div class="nav-controls">
+                <button id="chalita-prev-btn" class="btn-nav" onclick="chalitaChangeQuestion(-1)">← ข้อก่อนหน้า</button>
+
+                <select id="chalita-question-jump" class="jump-select" onchange="chalitaJumpToQuestion(this.value)"></select>
+
+                <button id="chalita-next-btn" class="btn-nav" onclick="chalitaChangeQuestion(1)" disabled>ข้อถัดไป →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ส่วนข้อสอบของชามิล ==================== -->
+    <section id="shamilSection" class="shamil-view hidden">
+        <div class="container">
+            <div class="top-switch-bar">
+                <button type="button" class="btn-back-home" onclick="backToLanding()">← เปลี่ยนผู้ใช้งาน</button>
+                <span class="active-user-pill">กำลังใช้งาน: ชามิล (80 ข้อ)</span>
+            </div>
+
+            <div class="header-card">
+                <div class="badge-pill">ข้อเขียนแบบปรนัย (ช่วงเช้า) • ชุด 80 ข้อ</div>
+                <h1>แนวข้อสอบเข้า ม.1 (คณิต • วิทย์ • อังกฤษ • อิสลามศึกษา)</h1>
+                <p class="subtitle">
+                    ครอบคลุมพื้นฐานวิทยาศาสตร์ คณิตศาสตร์ พื้นฐานภาษาอังกฤษ (Vocabulary, Grammar, Conversation, Reading
+                    &amp; Writing) และอิสลามศึกษา
+                </p>
+                <div class="filter-bar" id="shamil-filterBar">
+                    <button class="filter-btn active" data-subject="all">ทั้งหมด (80 ข้อ)</button>
+                    <button class="filter-btn" data-subject="คณิตศาสตร์">คณิตศาสตร์ (20)</button>
+                    <button class="filter-btn" data-subject="พื้นฐานวิทยาศาสตร์">พื้นฐานวิทยาศาสตร์ (20)</button>
+                    <button class="filter-btn" data-subject="พื้นฐานภาษาอังกฤษ">พื้นฐานภาษาอังกฤษ (20)</button>
+                    <button class="filter-btn" data-subject="อิสลามศึกษา">อิสลามศึกษา (20)</button>
+                </div>
+            </div>
+
+            <div class="progress-box">
+                <div class="progress-meta">
+                    <span id="shamil-progressText">ผ่านแล้ว 0 / 80 ข้อ (0%)</span>
+                    <span id="shamil-currentIndexLabel">ข้อที่ 1 จาก 80</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="shamil-progressFill"></div>
+                </div>
+            </div>
+
+            <div class="question-card" id="shamil-questionCard">
+                <div class="q-top">
+                    <span class="q-num" id="shamil-qNumber">ข้อที่ 1</span>
+                    <span class="q-subject" id="shamil-qSubject">หมวดวิชา</span>
+                </div>
+                <p class="q-text" id="shamil-qText"></p>
+                <div class="choices" id="shamil-choicesBox"></div>
+                <div class="feedback-box" id="shamil-feedbackBox"></div>
+
+                <div class="nav-row">
+                    <button class="btn btn-secondary" id="shamil-prevBtn">← ข้อก่อนหน้า</button>
+                    <button class="btn btn-primary" id="shamil-nextBtn">ข้อถัดไป →</button>
+                </div>
+            </div>
+
+            <div class="summary-card" id="shamil-summaryCard">
+                <h2 class="summary-title">🎉 ยอดเยี่ยมมาก! คุณทำครบทุกข้อในชุดนี้แล้ว</h2>
+                <p class="summary-msg">
+                    ความพยายามและการทบทวนสม่ำเสมอคือกุญแจสำคัญสู่ความสำเร็จในการสอบเข้า ม.1 ขอให้ตั้งใจเรียน มั่นใจในตัวเอง
+                    และขออัลลอฮฺทรงประทานความสำเร็จและความจำที่ดีในสนามสอบจริงครับ!
+                </p>
+                <button class="btn btn-primary" id="shamil-restartBtn">เริ่มทำใหม่อีกครั้ง</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const landingScreen = document.getElementById("landingScreen");
+        const chalitaSection = document.getElementById("chalitaSection");
+        const shamilSection = document.getElementById("shamilSection");
+
+        function openUserQuiz(userKey) {
+            landingScreen.classList.add("hidden");
+            if (userKey === "chalita") {
+                chalitaSection.classList.remove("hidden");
+                shamilSection.classList.add("hidden");
+                document.title = "แนวข้อสอบของ ชาลิตา (60 ข้อ) - คณิต วิทย์ อิสลามศึกษา";
+            } else if (userKey === "shamil") {
+                shamilSection.classList.remove("hidden");
+                chalitaSection.classList.add("hidden");
+                document.title = "แนวข้อสอบของ ชามิล (80 ข้อ) - คณิต วิทย์ อังกฤษ อิสลามศึกษา";
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function backToLanding() {
+            chalitaSection.classList.add("hidden");
+            shamilSection.classList.add("hidden");
+            landingScreen.classList.remove("hidden");
+            document.title = "เลือกชุดแนวข้อสอบเข้า ม.1 • ชาลิตา และ ชามิล";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* =====================================================================
+           สคริปต์ชุดข้อสอบของชาลิตา (60 ข้อ)
+           ===================================================================== */
+        const chalitaQuizData = [
+            // หมวดที่ 1: คณิตศาสตร์พื้นฐาน ป.4 - ป.6 และแนว O-NET (20 ข้อ)
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "1. [ป.4] จำนวนใดเขียนแทนด้วยตัวเลขฮินดูอารบิกได้ถูกต้องจาก 'ห้าล้านสามแสนสองหมื่นหนึ่งพันหนึ่งร้อยเก้า'",
+                options: ["ก. 5,320,109", "ข. 5,321,009", "ค. 5,032,119", "ง. 5,321,109"],
+                answer: 3,
+                explanation: "ห้าล้าน = 5,000,000 | สามแสน = 300,000 | สองหมื่น = 20,000 | หนึ่งพัน = 1,000 | หนึ่งร้อย = 100 | เก้า = 9 รวมเป็น 5,321,109"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "2. [ป.4] ค่าประมาณเป็นจำนวนเต็มหมื่นของ 486,390 เท่ากับข้อใด",
+                options: ["ก. 480,000", "ข. 486,000", "ค. 490,000", "ง. 500,000"],
+                answer: 2,
+                explanation: "เลขโดดในหลักพันคือ 6 ซึ่งมากกว่าหรือเท่ากับ 5 จึงปัดหลักหมื่นจาก 8 ขึ้นเป็น 9 ได้ 490,000"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "3. [ป.4] รูปสี่เหลี่ยมจัตุรัสมีความยาวด้านละ 14 เซนติเมตร จะมีพื้นที่เท่าใด",
+                options: ["ก. 56 ตารางเซนติเมตร", "ข. 112 ตารางเซนติเมตร", "ค. 196 ตารางเซนติเมตร", "ง. 256 ตารางเซนติเมตร"],
+                answer: 2,
+                explanation: "พื้นที่สี่เหลี่ยมจัตุรัส = ด้าน × ด้าน = 14 × 14 = 196 ตารางเซนติเมตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "4. [ป.4] นาฬิกาเริ่มเดินเวลา 07.45 น. และหยุดเดินเวลา 11.20 น. นาฬิกาเดินเป็นเวลานานเท่าใด",
+                options: ["ก. 3 ชั่วโมง 25 นาที", "ข. 3 ชั่วโมง 35 นาที", "ค. 4 ชั่วโมง 25 นาที", "ง. 4 ชั่วโมง 35 นาที"],
+                answer: 1,
+                explanation: "จาก 07.45 น. ถึง 11.00 น. เป็น 3 ชั่วโมง 15 นาที รวมกับอีก 20 นาที เป็น 3 ชั่วโมง 35 นาที"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "5. [ป.5] ผลลัพธ์ของ 2 3/5 + 1 2/10 ตรงกับข้อใด",
+                options: ["ก. 3 1/2", "ข. 3 4/5", "ค. 4 1/5", "ง. 4 3/10"],
+                answer: 1,
+                explanation: "2 3/5 = 2 6/10 บวกกับ 1 2/10 ได้ 3 8/10 ทำเป็นเศษส่วนอย่างต่ำโดยหารด้วย 2 ได้ 3 4/5"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "6. [ป.5] เชือกยาว 12.5 เมตร ตัดแบ่งเป็นเส้นยาวเส้นละ 0.25 เมตร จะได้เชือกทั้งหมดกี่เส้น",
+                options: ["ก. 25 เส้น", "ข. 40 เส้น", "ค. 50 เส้น", "ง. 60 เส้น"],
+                answer: 2,
+                explanation: "12.5 ÷ 0.25 = 1,250 ÷ 25 = 50 เส้น"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "7. [ป.5] รูปสามเหลี่ยมมีฐานยาว 18 เซนติเมตร และสูง 10 เซนติเมตร มีพื้นที่กี่ตารางเซนติเมตร",
+                options: ["ก. 90 ตารางเซนติเมตร", "ข. 180 ตารางเซนติเมตร", "ค. 28 ตารางเซนติเมตร", "ง. 56 ตารางเซนติเมตร"],
+                answer: 0,
+                explanation: "พื้นที่สามเหลี่ยม = 1/2 × ฐาน × สูง = 1/2 × 18 × 10 = 90 ตารางเซนติเมตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "8. [ป.5] เสื้อราคาป้าย 600 บาท ลดราคา 15% ผู้ซื้อจะต้องจ่ายเงินกี่บาท",
+                options: ["ก. 90 บาท", "ข. 450 บาท", "ค. 510 บาท", "ง. 585 บาท"],
+                answer: 2,
+                explanation: "ส่วนลด 15% ของ 600 = (15/100) × 600 = 90 บาท ดังนั้นจ่ายจริง 600 - 90 = 510 บาท"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "9. [ป.6] ห.ร.ม. ของ 24 และ 36 รวมกับ ค.ร.น. ของ 8 และ 12 เท่ากับเท่าใด",
+                options: ["ก. 24", "ข. 36", "ค. 48", "ง. 60"],
+                answer: 1,
+                explanation: "ห.ร.ม. ของ 24 และ 36 คือ 12 ส่วน ค.ร.น. ของ 8 และ 12 คือ 24 ผลรวมเท่ากับ 12 + 24 = 36"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "10. [ป.6] วงกลมมีรัศมียาว 7 เซนติเมตร จะมีความยาวรอบรูปประมาณกี่เซนติเมตร (กำหนด π ≈ 22/7)",
+                options: ["ก. 22 เซนติเมตร", "ข. 44 เซนติเมตร", "ค. 154 เซนติเมตร", "ง. 49 เซนติเมตร"],
+                answer: 1,
+                explanation: "ความยาวรอบวงกลม = 2πr = 2 × (22/7) × 7 = 44 เซนติเมตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "11. [ป.6] ผลลัพธ์ของ (3/4 + 1/2) × 2 2/5 เท่ากับข้อใด",
+                options: ["ก. 2 1/2", "ข. 3", "ค. 3 1/2", "ง. 4"],
+                answer: 1,
+                explanation: "ในวงเล็บ: 3/4 + 2/4 = 5/4 คูณกับ 2 2/5 = 12/5 จะได้ (5/4) × (12/5) = 12/4 = 3"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "12. [ป.6] รูปเรขาคณิตสามมิติที่มีฐานเป็นรูปเหลี่ยมใดๆ และมีหน้าข้างเป็นรูปสามเหลี่ยมที่มีจุดยอดร่วมกันที่จุดเดียว เรียกว่าอะไร",
+                options: ["ก. ปริซึม", "ข. พีระมิด", "ค. ทรงกระบอก", "ง. กรวย"],
+                answer: 1,
+                explanation: "พีระมิดมีฐานเป็นรูปหลายเหลี่ยมและหน้าข้างเป็นรูปสามเหลี่ยมที่มีจุดยอดร่วมกันที่จุดยอดพีระมิด"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "13. [แนว O-NET] ร้านค้าซื้อสมุดมา 50 เล่ม เล่มละ 20 บาท ขายไป 42 เล่ม เล่มละ 28 บาท ที่เหลือขายลดราคาเล่มละ 15 บาท ร้านค้าได้กำไรกี่บาท",
+                options: ["ก. 296 บาท", "ข. 316 บาท", "ค. 326 บาท", "ง. 346 บาท"],
+                answer: 0,
+                explanation: "ต้นทุน 50 × 20 = 1,000 บาท | ขาย 42 เล่มแรก = 42 × 28 = 1,176 บาท | เหลือ 8 เล่ม × 15 = 120 บาท | รวมขายได้ 1,296 บาท ได้กำไร 1,296 - 1,000 = 296 บาท"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "14. [แนว O-NET] รูปสี่เหลี่ยมด้านขนานมีฐานยาว 16 เซนติเมตร และสูง 9 เซนติเมตร มีพื้นที่เท่ากับรูปสี่เหลี่ยมผืนผ้าที่กว้าง 8 เซนติเมตร รูปสี่เหลี่ยมผืนผ้านี้ยาวกี่เซนติเมตร",
+                options: ["ก. 14 เซนติเมตร", "ข. 16 เซนติเมตร", "ค. 18 เซนติเมตร", "ง. 20 เซนติเมตร"],
+                answer: 2,
+                explanation: "พื้นที่สี่เหลี่ยมด้านขนาน = 16 × 9 = 144 ตร.ซม. สี่เหลี่ยมผืนผ้ามีพื้นที่ 144 ตร.ซม. และกว้าง 8 ซม. จึงยาว 144 ÷ 8 = 18 เซนติเมตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "15. [แนว O-NET] กล่องทรงสี่เหลี่ยมมุมฉากวัดด้านในได้กว้าง 30 ซม. ยาว 40 ซม. สูง 25 ซม. บรรจุน้ำเต็มกล่องได้กี่ลิตร",
+                options: ["ก. 12 ลิตร", "ข. 20 ลิตร", "ค. 30 ลิตร", "ง. 40 ลิตร"],
+                answer: 2,
+                explanation: "ปริมาตร = 30 × 40 × 25 = 30,000 ลบ.ซม. เนื่องจาก 1,000 ลบ.ซม. = 1 ลิตร จึงจุน้ำได้ 30 ลิตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "16. [แนว O-NET] แบบรูปของจำนวน 5, 11, 23, 47, X ค่าของ X คือจำนวนใด",
+                options: ["ก. 71", "ข. 83", "ค. 95", "ง. 107"],
+                answer: 2,
+                explanation: "แต่ละพจน์เกิดจากคูณ 2 แล้วบวก 1: (5×2)+1=11, (11×2)+1=23, (23×2)+1=47, (47×2)+1=95"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "17. [แนว O-NET] นักเรียนกลุ่มหนึ่งมีคะแนนสอบ 5 คน คือ 12, 15, 18, 20 และ 25 คะแนนเฉลี่ยของกลุ่มนี้คือเท่าใด",
+                options: ["ก. 16 คะแนน", "ข. 18 คะแนน", "ค. 20 คะแนน", "ง. 22 คะแนน"],
+                answer: 1,
+                explanation: "ผลรวมคะแนน = 12 + 15 + 18 + 20 + 25 = 90 หารด้วย 5 คน ได้คะแนนเฉลี่ย 18 คะแนน"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "18. [แนว O-NET] รถยนต์วิ่งด้วยความเร็วคงที่ 75 กิโลเมตรต่อชั่วโมง เป็นเวลา 2 ชั่วโมง 20 นาที รถยนต์วิ่งได้ระยะทางกี่กิโลเมตร",
+                options: ["ก. 150 กิโลเมตร", "ข. 165 กิโลเมตร", "ค. 175 กิโลเมตร", "ง. 180 กิโลเมตร"],
+                answer: 2,
+                explanation: "2 ชั่วโมง 20 นาที = 7/3 ชั่วโมง ระยะทาง = 75 × (7/3) = 175 กิโลเมตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "19. [แนว O-NET] แผนที่ฉบับหนึ่งใช้มาตราส่วน 1 : 50,000 วัดระยะทางจากบ้านไปโรงเรียนบนแผนที่ได้ 4 เซนติเมตร ระยะทางจริงกี่กิโลเมตร",
+                options: ["ก. 0.2 กิโลเมตร", "ข. 2 กิโลเมตร", "ค. 20 กิโลเมตร", "ง. 200 กิโลเมตร"],
+                answer: 1,
+                explanation: "ระยะทางจริง = 4 × 50,000 = 200,000 ซม. = 2,000 เมตร = 2 กิโลเมตร"
+            },
+            {
+                subject: "คณิตศาสตร์พื้นฐาน",
+                question: "20. [แนว O-NET] กล่องใบหนึ่งมีลูกบอลสีแดง 4 ลูก สีขาว 3 ลูก และสีฟ้า 5 ลูก หยิบลูกบอล 1 ลูกแบบสุ่ม ความน่าจะเป็นที่จะได้ลูกบอลสีฟ้าเป็นเท่าใด",
+                options: ["ก. 1/3", "ข. 1/4", "ค. 5/12", "ง. 7/12"],
+                answer: 2,
+                explanation: "จำนวนลูกบอลทั้งหมด = 4 + 3 + 5 = 12 ลูก มีสีฟ้า 5 ลูก ความน่าจะเป็นจึงเท่ากับ 5/12"
+            },
+
+            // หมวดที่ 2: วิทยาศาสตร์พื้นฐาน ป.4 - ป.6 และแนว O-NET (20 ข้อ)
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "21. [ป.4] สิ่งมีชีวิตกลุ่มใดจัดเป็น 'พืชมีดอก'",
+                options: ["ก. มอสและเฟิร์น", "ข. ปรงและสนสามใบ", "ค. กุหลาบและทานตะวัน", "ง. เห็ดและสาหร่าย"],
+                answer: 2,
+                explanation: "กุหลาบและทานตะวันเป็นพืชมีดอกที่ใช้ดอกในการสืบพันธุ์ ส่วนมอส เฟิร์น ปรง และสนเป็นพืชไม่มีดอก"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "22. [ป.4] วัตถุในข้อใดจัดเป็น 'ตัวกลางโปร่งแสง'",
+                options: ["ก. กระจกใส", "ข. กระดาษไข", "ค. แผ่นไม้ทึบ", "ง. แผ่นเหล็ก"],
+                answer: 1,
+                explanation: "กระดาษไขยอมให้แสงผ่านได้บางส่วนและมองเห็นภาพไม่ชัดเจน จึงเป็นตัวกลางโปร่งแสง ส่วนกระจกใสเป็นตัวกลางโปร่งใส"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "23. [ป.4] สสารในสถานะใดที่มีรูปร่างไม่แน่นอนแต่มีปริมาตรคงที่",
+                options: ["ก. ของแข็ง", "ข. ของเหลว", "ค. แก๊ส", "ง. พลาสมา"],
+                answer: 1,
+                explanation: "ของเหลวมีปริมาตรคงที่ แต่รูปร่างเปลี่ยนแปลงตามภาชนะที่บรรจุ"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "24. [ป.4] ปรากฏการณ์ที่ทำให้เกิดกลางวันและกลางคืนบนโลก เกิดจากการเคลื่อนที่ใดของโลก",
+                options: ["ก. โลกโคจรรอบดวงอาทิตย์", "ข. โลกหมุนรอบตัวเองจากทิศตะวันตกไปทิศตะวันออก", "ค. ดวงจันทร์โคจรรอบโลก", "ง. แกนโลกเอียง 23.5 องศา"],
+                answer: 1,
+                explanation: "การหมุนรอบตัวเองของโลกทำให้ด้านที่หันรับแสงอาทิตย์เป็นกลางวัน และด้านที่อยู่ตรงข้ามเป็นกลางคืน"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "25. [ป.5] ลักษณะทางพันธุกรรมในข้อใดที่ถ่ายทอดจากพ่อแม่ไปสู่ลูกได้",
+                options: ["ก. รอยแผลเป็นบนแขน", "ข. การตัดผมสั้น", "ค. ลักษณะติ่งหูและลักยิ้ม", "ง. ความสามารถในการว่ายน้ำ"],
+                answer: 2,
+                explanation: "ลักษณะติ่งหูและลักยิ้มถูกควบคุมด้วยยีนที่ถ่ายทอดทางพันธุกรรมจากพ่อแม่สู่ลูก"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "26. [ป.5] แรงเสียดทานมีทิศทางอย่างไรเมื่อเทียบกับทิศทางการเคลื่อนที่ของวัตถุ",
+                options: ["ก. ทิศทางเดียวกัน", "ข. ทิศทางตรงกันข้าม", "ค. ตั้งฉากกัน", "ง. ไม่มีทิศทางแน่นอน"],
+                answer: 1,
+                explanation: "แรงเสียดทานเป็นแรงต้านการเคลื่อนที่ จึงมีทิศทางตรงกันข้ามกับทิศที่วัตถุกำลังเคลื่อนที่หรือพยายามเคลื่อนที่"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "27. [ป.5] เสียงเดินทางผ่านตัวกลางใดได้เร็วที่สุด",
+                options: ["ก. อากาศ", "ข. น้ำ", "ค. เหล็ก", "ง. สุญญากาศ"],
+                answer: 2,
+                explanation: "เสียงเดินทางผ่านของแข็ง (เช่น เหล็ก) ได้เร็วที่สุด เพราะอนุภาคเรียงตัวชิดกันมากที่สุด"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "28. [ป.5] กลุ่มดาวจระเข้ช่วยในการหาทิศใดเป็นหลัก",
+                options: ["ก. ทิศเหนือ", "ข. ทิศใต้", "ค. ทิศตะวันออก", "ง. ทิศตะวันตก"],
+                answer: 0,
+                explanation: "แนวเส้นตรงจากดาวสองดวงส่วนหัวของกลุ่มดาวจระเข้ชี้ไปทางดาวเหนือ ซึ่งช่วยบอกทิศเหนือได้"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "29. [ป.6] สารอาหารประเภทใดให้พลังงานต่อหน่วยมวลมากที่สุด",
+                options: ["ก. คาร์โบไฮเดรต", "ข. โปรตีน", "ค. ไขมัน", "ง. วิตามิน"],
+                answer: 2,
+                explanation: "ไขมัน 1 กรัม ให้พลังงานประมาณ 9 กิโลแคลอรี ซึ่งมากกว่าคาร์โบไฮเดรตและโปรตีน (ประมาณ 4 กิโลแคลอรีต่อกรัม)"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "30. [ป.6] การต่อเซลล์ไฟฟ้าแบบอนุกรม 2 ก้อน ก้อนละ 1.5 โวลต์ จะได้ความต่างศักย์รวมเท่าใด",
+                options: ["ก. 1.5 โวลต์", "ข. 3.0 โวลต์", "ค. 0.75 โวลต์", "ง. 6.0 โวลต์"],
+                answer: 1,
+                explanation: "การต่อเซลล์ไฟฟ้าแบบอนุกรมนำความต่างศักย์ของแต่ละก้อนมาบวกกัน: 1.5 + 1.5 = 3.0 โวลต์"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "31. [ป.6] ลมบกเกิดขึ้นในช่วงเวลาใด และพัดจากทิศใดไปทิศใด",
+                options: ["ก. กลางวัน พัดจากทะเลเข้าสู่ฝั่ง", "ข. กลางคืน พัดจากฝั่งออกไปสู่ทะเล", "ค. กลางวัน พัดจากฝั่งออกไปสู่ทะเล", "ง. กลางคืน พัดจากทะเลเข้าสู่ฝั่ง"],
+                answer: 1,
+                explanation: "เวลากลางคืนพื้นดินคายความร้อนเร็วกว่าน้ำทะเล อากาศเหนือพื้นดินเย็นและจมตัว อากาศเหนือทะเลอุ่นและลอยตัว ลมจึงพัดจากฝั่งไปทะเล"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "32. [ป.6] ภัยธรรมชาติในข้อใดเกิดจากการเคลื่อนที่ของแผ่นเปลือกโลก",
+                options: ["ก. น้ำท่วมฉับพลัน", "ข. พายุไซโคลน", "ค. แผ่นดินไหวและสึนามิ", "ง. ภัยแล้ง"],
+                answer: 2,
+                explanation: "แผ่นดินไหวและคลื่นสึนามิเกิดจากการปลดปล่อยพลังงานเมื่อแผ่นเปลือกโลกเคลื่อนที่หรือเสียดสีกัน"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "33. [แนว O-NET] การถ่ายโอนความร้อนผ่านของแข็งโดยที่ตัวกลางไม่เคลื่อนที่ไปตามทิศความร้อน เรียกว่าอะไร",
+                options: ["ก. การนำความร้อน", "ข. การพาความร้อน", "ค. การแผ่รังสีความร้อน", "ง. การดูดกลืนความร้อน"],
+                answer: 0,
+                explanation: "การนำความร้อนเกิดในของแข็งเมื่ออนุภาคถ่ายทอดพลังงานความร้อนต่อๆ กันไปโดยตัวกลางไม่ได้เคลื่อนที่ไปพร้อมความร้อน"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "34. [แนว O-NET] กระบวนการใดของพืชที่เปลี่ยนแก๊สคาร์บอนไดออกไซด์และน้ำให้เป็นน้ำตาลและแก๊สออกซิเจนโดยใช้แสง",
+                options: ["ก. การหายใจระดับเซลล์", "ข. การคายน้ำ", "ค. การสังเคราะห์ด้วยแสง", "ง. การลำเลียงสาร"],
+                answer: 2,
+                explanation: "คลอโรฟิลล์ในใบพืชดูดกลืนพลังงานแสงเพื่อสร้างอาหาร (น้ำตาล) และคายแก๊สออกซิเจนผ่านกระบวนการสังเคราะห์ด้วยแสง"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "35. [แนว O-NET] ดาวเคราะห์ดวงใดในระบบสุริยะที่อยู่ใกล้ดวงอาทิตย์มากที่สุดและมีขนาดเล็กที่สุด",
+                options: ["ก. ดาวศุกร์", "ข. ดาวพุธ", "ค. ดาวอังคาร", "ง. ดาวเนปจูน"],
+                answer: 1,
+                explanation: "ดาวพุธเป็นดาวเคราะห์ลำดับที่ 1 ที่อยู่ใกล้ดวงอาทิตย์มากที่สุด และมีขนาดเล็กที่สุดในระบบสุริยะ"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "36. [แนว O-NET] การแปรสภาพของน้ำแข็งให้กลายเป็นไอน้ำโดยตรงโดยไม่ผ่านสถานะของเหลว เรียกว่าอะไร",
+                options: ["ก. การหลอมเหลว", "ข. การควบแน่น", "ค. การระเหิด", "ง. การแข็งตัว"],
+                answer: 2,
+                explanation: "การระเหิดคือการเปลี่ยนสถานะจากของแข็งกลายเป็นแก๊สโดยตรงโดยไม่ผ่านสถานะของเหลว"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "37. [แนว O-NET] การกระทำในข้อใดช่วยลดแรงเสียดทานระหว่างผิวสัมผัสได้ดีที่สุด",
+                options: ["ก. เพิ่มน้ำหนักให้วัตถุ", "ข. ทำให้ผิวสัมผัสขรุขระขึ้น", "ค. หยอดน้ำมันหล่อลื่นหรือใช้ตลับลูกปืน", "ง. เพิ่มพื้นที่ผิวสัมผัส"],
+                answer: 2,
+                explanation: "การใช้น้ำมันหล่อลื่นหรือตลับลูกปืนช่วยให้ผิวสัมผัสลื่นขึ้นและลดการเสียดสี จึงช่วยลดแรงเสียดทานได้"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "38. [แนว O-NET] ในห่วงโซ่อาหาร: หญ้า → ตั๊กแตน → กบ → งู → เหยี่ยว สิ่งมีชีวิตใดเป็นผู้บริโภคลำดับที่ 2",
+                options: ["ก. ตั๊กแตน", "ข. กบ", "ค. งู", "ง. เหยี่ยว"],
+                answer: 1,
+                explanation: "หญ้าเป็นผู้ผลิต ตั๊กแตนเป็นผู้บริโภคลำดับที่ 1 กบเป็นผู้บริโภคลำดับที่ 2"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "39. [แนว O-NET] เมื่อนำสารละลายกรดมาหยดลงบนกระดาษลิตมัสสีน้ำเงิน จะเกิดการเปลี่ยนแปลงอย่างไร",
+                options: ["ก. เปลี่ยนเป็นสีแดง", "ข. ยังคงเป็นสีน้ำเงิน", "ค. เปลี่ยนเป็นสีเขียว", "ง. ซีดจางเป็นสีขาว"],
+                answer: 0,
+                explanation: "กรดมีสมบัติเปลี่ยนกระดาษลิตมัสจากสีน้ำเงินเป็นสีแดง"
+            },
+            {
+                subject: "วิทยาศาสตร์พื้นฐาน",
+                question: "40. [แนว O-NET] การคายน้ำของพืชมีประโยชน์สำคัญต่อพืชในข้อใด",
+                options: ["ก. ช่วยสร้างอาหารให้พืช", "ข. ช่วยลดอุณหภูมิของใบและลำเลียงน้ำกับแร่ธาตุขึ้นสู่ยอด", "ค. ช่วยผสมเกสรดอกไม้", "ง. ช่วยย่อยอินทรียวัตถุในดิน"],
+                answer: 1,
+                explanation: "การคายน้ำสร้างแรงดึงให้ลำเลียงน้ำและแร่ธาตุขึ้นสู่ยอด พร้อมช่วยระบายความร้อนให้ใบพืช"
+            },
+
+            // หมวดที่ 3: อิสลามศึกษา (20 ข้อ)
+            {
+                subject: "อิสลามศึกษา",
+                question: "41. หลักการศรัทธา (รุก่นอีหม่าน) ในศาสนาอิสลามมีทั้งหมดกี่ประการ",
+                options: ["ก. 4 ประการ", "ข. 5 ประการ", "ค. 6 ประการ", "ง. 7 ประการ"],
+                answer: 2,
+                explanation: "รุก่นอีหม่านมี 6 ประการ ได้แก่ ศรัทธาต่ออัลลอฮ์ มลาอิกะฮ์ คัมภีร์ บรรดารอซูล วันอาคิเราะห์ และกฎสภาวะ (กอฎอและกอดัร)"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "42. หลักปฏิบัติของอิสลาม (รุก่นอิสลาม) ข้อใดคือการบริจาคทรัพย์ส่วนหนึ่งตามศาสนบัญญัติให้แก่ผู้มีสิทธิ์",
+                options: ["ก. การละหมาด", "ข. การถือศีลอด", "ค. การจ่ายซะกาต", "ง. การทำฮัจญ์"],
+                answer: 2,
+                explanation: "การจ่ายซะกาตเป็นเสาหลักประการที่ 3 ของอิสลาม เพื่อช่วยเหลือผู้ขัดสนและชำระขัดเกลาทรัพย์สิน"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "43. การละหมาดฟัรฎู 5 เวลาในหนึ่งวัน มีจำนวนร็อกอะฮ์รวมกันทั้งหมดกี่ร็อกอะฮ์",
+                options: ["ก. 15 ร็อกอะฮ์", "ข. 17 ร็อกอะฮ์", "ค. 19 ร็อกอะฮ์", "ง. 20 ร็อกอะฮ์"],
+                answer: 1,
+                explanation: "ศุบฮิ (2) + ซุฮ์ริ (4) + อัศริ (4) + มัฆริบ (3) + อิชาอ์ (4) = 17 ร็อกอะฮ์"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "44. น้ำประเภทใดที่บริสุทธิ์ตามธรรมชาติและสามารถใช้ยกหะดัษหรือชำระล้างนะญิสได้",
+                options: ["ก. น้ำมุฏลัก", "ข. น้ำมุสตะอ์มัล", "ค. น้ำมุตะนัจญิส", "ง. น้ำที่เปลี่ยนสีเพราะนะญิส"],
+                answer: 0,
+                explanation: "น้ำมุฏลัก คือน้ำตามธรรมชาติที่ไม่เปลี่ยนคุณลักษณะ (สี กลิ่น รส) เช่น น้ำฝน น้ำบ่อ น้ำทะเล"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "45. อวัยวะใดต่อไปนี้ไม่ใช่ส่วนที่ต้องล้างในการอาบน้ำละหมาด (วูฎูอ์)",
+                options: ["ก. ใบหน้า", "ข. แขนทั้งสองข้างถึงข้อศอก", "ค. หัวเข่า", "ง. เท้าทั้งสองข้างถึงตาตุ่ม"],
+                answer: 2,
+                explanation: "ฟัรฎูของการอาบน้ำละหมาดประกอบด้วย การตั้งเจตนา ล้างหน้า ล้างแขนถึงข้อศอก ลูบศีรษะบางส่วน ล้างเท้าถึงตาตุ่ม และเรียงลำดับ"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "46. ท่านนบีมุฮัมมัด (ซ.ล.) ได้รับวะฮีย์ (โองการแรก) ณ สถานที่ใด",
+                options: ["ก. ถ้ำษูร", "ข. ถ้ำฮิรออ์", "ค. ภูเขาอุฮุด", "ง. มัสยิดอัลฮะรอม"],
+                answer: 1,
+                explanation: "ท่านนบี (ซ.ล.) ได้รับวะฮีย์แรก (ซูเราะฮ์อัลอะลัก อายะฮ์ที่ 1-5) ที่ถ้ำฮิรออ์ ผ่านมลาอิกะฮ์ญิบรีล"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "47. มลาอิกะฮ์องค์ใดทำหน้าที่นำวะฮีย์ลงมาสู่มวลมนุษย์และบรรดานบี",
+                options: ["ก. มลาอิกะฮ์มีกาอีน", "ข. มลาอิกะฮ์อิสรอฟีล", "ค. มลาอิกะฮ์ญิบรีล", "ง. มลาอิกะฮ์อิซรออีล"],
+                answer: 2,
+                explanation: "มลาอิกะฮ์ญิบรีลมีหน้าที่นำโองการวะฮีย์จากอัลลอฮ์ลงมาประทานแก่บรรดานบีและรอซูล"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "48. คัมภีร์อัลกุรอานประทานแก่ศาสดาท่านใด",
+                options: ["ก. นบีมูซา (อ.)", "ข. นบีอีซา (อ.)", "ค. นบีดาวูด (อ.)", "ง. นบีมุฮัมมัด (ซ.ล.)"],
+                answer: 3,
+                explanation: "คัมภีร์อัลกุรอานประทานแก่นบีมุฮัมมัด (ซ.ล.) เป็นคัมภีร์สุดท้ายที่สมบูรณ์และปกป้องรักษาไว้จนถึงวันกิยามะฮ์"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "49. เดือนใดในปฏิทินฮิจเราะห์ศักราชที่มุสลิมถือศีลอดตลอดทั้งเดือน",
+                options: ["ก. เดือนมุฮัรรอม", "ข. เดือนรอมฎอน", "ค. เดือนเชาวาล", "ง. เดือนซุลฮิจญะห์"],
+                answer: 1,
+                explanation: "การถือศีลอดในเดือนรอมฎอนเป็นฟัรฎูสำหรับมุสลิมที่มีความสามารถและบรรลุศาสนภาวะ"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "50. ข้อใดไม่ใช่ผู้มีสิทธิ์ได้รับซะกาตตามหลักศาสนา",
+                options: ["ก. ผู้ขัดสน (มิสกีน)", "ข. ผู้ติดหนี้สิน (ฆอรีมีน)", "ค. ผู้เดินทางที่ขาดแคลน (อิบนุสสะบีล)", "ง. บิดามารดาของผู้จ่ายซะกาต"],
+                answer: 3,
+                explanation: "บิดามารดา ปู่ย่าตายาย และบุตรหลานของผู้จ่ายซะกาตไม่สามารถรับซะกาตจากผู้จ่ายได้ เพราะเป็นสายเลือดที่ต้องให้การอุปการะ"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "51. คำกล่าวว่า 'บิสมิลลาฮิรเราะฮ์มานิรรอฮีม' มีความหมายว่าอย่างไร",
+                options: ["ก. มวลการสรรเสริญเป็นสิทธิ์ของอัลลอฮ์", "ข. ด้วยพระนามของอัลลอฮ์ ผู้ทรงเมตตาปรานียิ่งเสมอ", "ค. ไม่มีพระเจ้าอื่นใดนอกจากอัลลอฮ์", "ง. อัลลอฮ์ทรงยิ่งใหญ่ที่สุด"],
+                answer: 1,
+                explanation: "บิสมิลลาฮ์แปลว่า 'ด้วยพระนามของอัลลอฮ์' นิยมอ่านก่อนเริ่มงานที่ดี เช่น การกิน การเรียน หรือการทำข้อสอบ"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "52. คำกล่าวว่า 'อัลฮัมดุลิลลาฮ์' นิยมกล่าวในโอกาสใด",
+                options: ["ก. เมื่อทำสิ่งผิดพลาด", "ข. เมื่อกล่าวขอบคุณและสรรเสริญอัลลอฮ์ต่อความโปรดปราน", "ค. เมื่อเริ่มต้นเดินทาง", "ง. เมื่อเห็นฟ้าแลบ"],
+                answer: 1,
+                explanation: "อัลฮัมดุลิลลาฮ์ แปลว่า 'มวลการสรรเสริญเป็นกรรมสิทธิ์ของอัลลอฮ์' ใช้กล่าวแสดงความขอบคุณต่อความดีงามและความช่วยเหลือ"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "53. มารยาทที่ดีของมุสลิมเมื่อพบปะกันคือข้อใด",
+                options: ["ก. เดินผ่านโดยไม่ทักทาย", "ข. กล่าวสลามและยิ้มแย้มอย่างสุภาพ", "ค. ส่งเสียงดังรบกวนผู้อื่น", "ง. หันหลังให้ขณะสนทนา"],
+                answer: 1,
+                explanation: "การกล่าวสลาม ('อัสสลามุอะลัยกุม') และการยิ้มเป็นซุนนะฮ์ที่ส่งเสริมความรักและสันติในสังคมมุสลิม"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "54. การปฏิบัติดีต่อบิดามารดา (บิรลุลวาลิดัยน์) ในอิสลามมีสถานะอย่างไร",
+                options: ["ก. เป็นเรื่องรองจากการพักผ่อน", "ข. เป็นหน้าที่อันยิ่งใหญ่รองจากการเคารพภักดีต่ออัลลอฮ์", "ค. ทำเฉพาะตอนท่านเจ็บป่วย", "ง. เป็นเพียงมารยาททั่วไป"],
+                answer: 1,
+                explanation: "อัลกุรอานเน้นย้ำให้เคารพภักดีต่ออัลลอฮ์และทำความดีต่อบิดามารดาควบคู่กันเสมอ"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "55. การฮิจเราะห์ของท่านนบีมุฮัมมัด (ซ.ล.) เป็นการอพยพจากเมืองใดไปยังเมืองใด",
+                options: ["ก. จากมักกะฮ์ไปมะดีนะฮ์", "ข. จากมะดีนะฮ์ไปมักกะฮ์", "ค. จากมักกะฮ์ไปฏออิฟ", "ง. จากมะดีนะฮ์ไปเยรูซาเล็ม"],
+                answer: 0,
+                explanation: "เหตุการณ์ฮิจเราะห์จากนครมักกะฮ์ไปยังนครมะดีนะฮ์ในปี ค.ศ. 622 ถูกใช้เป็นจุดเริ่มต้นของปฏิทินฮิจเราะห์ศักราช"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "56. คำว่า 'ซอดาเกาะฮ์' ในความหมายกว้างของอิสลามครอบคลุมถึงสิ่งใด",
+                options: ["ก. เฉพาะการบริจาคเงินจำนวนมาก", "ข. การทำดีทุกอย่าง เช่น คำพูดที่ดี การช่วยเหลือ หรือการยิ้ม", "ค. เฉพาะการบริจาคอาหาร", "ง. การทำเฉพาะในวันอีด"],
+                answer: 1,
+                explanation: "ท่านนบี (ซ.ล.) สอนว่าการทำสิ่งดี การช่วยเหลือผู้อื่น การขจัดสิ่งกีดขวางบนทางเดิน รวมถึงรอยยิ้ม ล้วนเป็นซอดาเกาะฮ์ได้"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "57. สิ่งใดที่ทำให้การถือศีลอดเสีย (โมฆะ) ในเวลากลางวันของเดือนรอมฎอน",
+                options: ["ก. การอาบน้ำคลายร้อนโดยไม่กลืนน้ำ", "ข. การแปรงฟันหรือบ้วนปากโดยไม่กลืนน้ำ", "ค. การตั้งใจกินหรือดื่มอาหารเข้าไป", "ง. การนอนหลับกลางวัน"],
+                answer: 2,
+                explanation: "การจงใจกินหรือดื่มสิ่งใดๆ เข้าสู่ร่างกายในเวลากลางวันระหว่างถือศีลอดทำให้การถือศีลอดเสียและต้องชดใช้"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "58. วันอีดิลฟิฏรีตรงกับวันใดของเดือนเชาวาล",
+                options: ["ก. วันที่ 1 เชาวาล", "ข. วันที่ 10 เชาวาล", "ค. วันที่ 15 เชาวาล", "ง. วันที่ 27 เชาวาล"],
+                answer: 0,
+                explanation: "วันอีดิลฟิฏรีตรงกับวันที่ 1 ของเดือนเชาวาล ซึ่งเป็นวันฉลองหลังสิ้นสุดการถือศีลอดในเดือนรอมฎอน"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "59. ข้อใดคือคุณธรรมสำคัญที่มุสลิมพึงมีในการเรียนและการทำงาน",
+                options: ["ก. ความเกียจคร้านและผัดวันประกันพรุ่ง", "ข. ความซื่อสัตย์ อดทน และมอบหมายต่ออัลลอฮ์ (ตะวักกุล)", "ค. การทุจริตเพื่อให้ได้คะแนน", "ง. การดูถูกผู้อื่น"],
+                answer: 1,
+                explanation: "มุสลิมต้องขยัน อดทน ซื่อสัตย์ ทำเหตุปัจจัยอย่างเต็มที่ แล้วมอบหมายผลลัพธ์ (ตะวักกุล) ต่ออัลลอฮ์"
+            },
+            {
+                subject: "อิสลามศึกษา",
+                question: "60. ดุอาอ์ก่อนเริ่มเรียนหรือทำข้อสอบว่า 'ร็อบบี ซิดนี อิลมา' มีความหมายว่าอย่างไร",
+                options: ["ก. ขอบคุณอัลลอฮ์ที่ให้รอดพ้น", "ข. โอ้พระเจ้าของฉัน โปรดเพิ่มพูนความรู้แก่ฉัน", "ค. ขอความสันติสุขจงมีแด่ท่านนบี", "ง. อัลลอฮ์ทรงอภัยโทษเสมอ"],
+                answer: 1,
+                explanation: "'ร็อบบี ซิดนี อิลมา' เป็นดุอาอ์จากซูเราะฮ์ฏอฮา อายะฮ์ที่ 114 ที่สอนให้ขอการเพิ่มพูนความรู้จากอัลลอฮ์"
+            }
+        ];
+
+        let chalitaCurrentIndex = 0;
+        let chalitaIsCurrentAnswered = false;
+        const chalitaCompletedQuestions = new Set();
+
+        const chalitaSubjectBadge = document.getElementById("chalita-subject-badge");
+        const chalitaProgressText = document.getElementById("chalita-progress-text");
+        const chalitaQuestionText = document.getElementById("chalita-question-text");
+        const chalitaOptionsContainer = document.getElementById("chalita-options-container");
+        const chalitaExplanationBox = document.getElementById("chalita-explanation-box");
+        const chalitaExplanationText = document.getElementById("chalita-explanation-text");
+        const chalitaFinishBanner = document.getElementById("chalita-finish-banner");
+        const chalitaPrevBtn = document.getElementById("chalita-prev-btn");
+        const chalitaNextBtn = document.getElementById("chalita-next-btn");
+        const chalitaJumpSelect = document.getElementById("chalita-question-jump");
+
+        function initChalitaJumpMenu() {
+            chalitaJumpSelect.innerHTML = "";
+            chalitaQuizData.forEach((q, idx) => {
+                const opt = document.createElement("option");
+                opt.value = idx;
+                opt.textContent = `ไปที่ข้อ ${idx + 1} / ${chalitaQuizData.length} (${q.subject})`;
+                chalitaJumpSelect.appendChild(opt);
+            });
+        }
+
+        function loadChalitaQuestion(index) {
+            const currentQuiz = chalitaQuizData[index];
+            chalitaIsCurrentAnswered = chalitaCompletedQuestions.has(index);
+
+            chalitaSubjectBadge.textContent = `วิชา: ${currentQuiz.subject}`;
+            chalitaSubjectBadge.className = "badge";
+            if (currentQuiz.subject.includes("วิทยาศาสตร์")) chalitaSubjectBadge.classList.add("science");
+            if (currentQuiz.subject.includes("อิสลาม")) chalitaSubjectBadge.classList.add("islamic");
+
+            chalitaProgressText.textContent = `ข้อที่ ${index + 1} / ${chalitaQuizData.length}`;
+            chalitaJumpSelect.value = index;
+            chalitaQuestionText.textContent = currentQuiz.question;
+
+            chalitaFinishBanner.style.display = (chalitaCompletedQuestions.size === chalitaQuizData.length) ? "block" : "none";
+            chalitaPrevBtn.disabled = (index === 0);
+
+            chalitaOptionsContainer.innerHTML = "";
+            currentQuiz.options.forEach((optionText, optIndex) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.textContent = optionText;
+
+                if (chalitaIsCurrentAnswered) {
+                    btn.disabled = true;
+                    if (optIndex === currentQuiz.answer) {
+                        btn.classList.add("correct");
+                    }
+                } else {
+                    btn.onclick = () => checkChalitaAnswer(optIndex, btn);
+                }
+
+                chalitaOptionsContainer.appendChild(btn);
+            });
+
+            if (chalitaIsCurrentAnswered) {
+                chalitaExplanationText.textContent = currentQuiz.explanation;
+                chalitaExplanationBox.style.display = "block";
+                chalitaNextBtn.disabled = (index === chalitaQuizData.length - 1);
+                chalitaNextBtn.textContent = (index === chalitaQuizData.length - 1) ? "ทำครบชุดแล้ว" : "ข้อถัดไป →";
+            } else {
+                chalitaExplanationBox.style.display = "none";
+                chalitaNextBtn.disabled = true;
+                chalitaNextBtn.textContent = (index === chalitaQuizData.length - 1) ? "ทำครบชุดแล้ว" : "ข้อถัดไป →";
+            }
+        }
+
+        function checkChalitaAnswer(selectedIndex, btnElement) {
+            if (chalitaIsCurrentAnswered) return;
+
+            const currentQuiz = chalitaQuizData[chalitaCurrentIndex];
+
+            if (selectedIndex === currentQuiz.answer) {
+                chalitaIsCurrentAnswered = true;
+                chalitaCompletedQuestions.add(chalitaCurrentIndex);
+                btnElement.classList.add("correct");
+
+                const allButtons = chalitaOptionsContainer.querySelectorAll(".option-btn");
+                allButtons.forEach(b => b.disabled = true);
+
+                chalitaExplanationText.textContent = currentQuiz.explanation;
+                chalitaExplanationBox.style.display = "block";
+
+                if (chalitaCompletedQuestions.size === chalitaQuizData.length) {
+                    chalitaFinishBanner.style.display = "block";
+                    alert("เก่งมาก! อ่านดุอาและทำข้อสอบให้ได้นะ คุณทำครบทุกข้อเรียบร้อยแล้ว!");
+                } else {
+                    alert("ถูกต้องครับ! ดูคำอธิบายเฉลยด้านล่างได้เลย");
+                    if (chalitaCurrentIndex < chalitaQuizData.length - 1) {
+                        chalitaNextBtn.disabled = false;
+                    }
+                }
+            } else {
+                btnElement.classList.add("wrong");
+                btnElement.disabled = true;
+                alert("ผิดครับ กรุณาเลือกคำตอบใหม่อีกครั้ง!");
+            }
+        }
+
+        function chalitaChangeQuestion(step) {
+            const newIndex = chalitaCurrentIndex + step;
+            if (newIndex >= 0 && newIndex < chalitaQuizData.length) {
+                chalitaCurrentIndex = newIndex;
+                loadChalitaQuestion(chalitaCurrentIndex);
+            }
+        }
+
+        function chalitaJumpToQuestion(index) {
+            chalitaCurrentIndex = parseInt(index, 10);
+            loadChalitaQuestion(chalitaCurrentIndex);
+        }
+
+        initChalitaJumpMenu();
+        loadChalitaQuestion(chalitaCurrentIndex);
+
+        /* =====================================================================
+           สคริปต์ชุดข้อสอบของชามิล (80 ข้อ)
+           ===================================================================== */
+        const shamilQuestions = [
+            // ==================== คณิตศาสตร์ (20 ข้อ) ====================
+            { subject: "คณิตศาสตร์", q: "ห.ร.ม. ของ 24, 36 และ 60 เท่ากับข้อใด", choices: ["6", "12", "18", "24"], correct: 1, explain: "ตัวหารร่วมมากของ 24, 36 และ 60 คือ 12 (24÷12=2, 36÷12=3, 60÷12=5)" },
+            { subject: "คณิตศาสตร์", q: "ค.ร.น. ของ 8, 12 และ 18 เท่ากับข้อใด", choices: ["36", "48", "72", "144"], correct: 2, explain: "ผลคูณร่วมน้อยของ 8 (2³), 12 (2²×3) และ 18 (2×3²) คือ 2³ × 3² = 8 × 9 = 72" },
+            { subject: "คณิตศาสตร์", q: "ค่าของ 3/4 + 5/6 - 1/3 ตรงกับข้อใด", choices: ["13/12", "5/4", "7/6", "3/2"], correct: 1, explain: "ทำส่วนให้เท่ากันคือ 12 จะได้ 9/12 + 10/12 - 4/12 = 15/12 ทอนเป็นอย่างต่ำได้ 5/4" },
+            { subject: "คณิตศาสตร์", q: "เสื้อราคา 450 บาท ลดราคา 20% จะต้องจ่ายเงินกี่บาท", choices: ["90 บาท", "340 บาท", "360 บาท", "380 บาท"], correct: 2, explain: "ส่วนลด 20% ของ 450 คือ 90 บาท ดังนั้นจ่ายจริง 450 - 90 = 360 บาท" },
+            { subject: "คณิตศาสตร์", q: "รูปสี่เหลี่ยมจัตุรัสมีความยาวรอบรูป 48 เซนติเมตร จะมีพื้นที่กี่ตารางเซนติเมตร", choices: ["12 ตร.ซม.", "64 ตร.ซม.", "144 ตร.ซม.", "192 ตร.ซม."], correct: 2, explain: "ด้านยาว 48 ÷ 4 = 12 ซม. พื้นที่ = 12 × 12 = 144 ตารางเซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "รถวิ่งด้วยความเร็วเฉลี่ย 60 กิโลเมตรต่อชั่วโมง เป็นเวลา 2 ชั่วโมง 30 นาที ได้ระยะทางเท่าใด", choices: ["120 กม.", "140 กม.", "150 กม.", "180 กม."], correct: 2, explain: "2 ชั่วโมง 30 นาที = 2.5 ชั่วโมง ระยะทาง = 60 × 2.5 = 150 กิโลเมตร" },
+            { subject: "คณิตศาสตร์", q: "ค่าของ 2.5 × 0.4 + 1.25 ตรงกับข้อใด", choices: ["1.35", "2.25", "2.35", "3.25"], correct: 1, explain: "2.5 × 0.4 = 1.00 บวกกับ 1.25 ได้ 2.25" },
+            { subject: "คณิตศาสตร์", q: "มุมภายในของรูปสามเหลี่ยมรวมกันได้กี่องศา", choices: ["90°", "180°", "270°", "360°"], correct: 1, explain: "ผลบวกของมุมภายในรูปสามเหลี่ยมใดๆ เท่ากับ 180 องศาเสมอ" },
+            { subject: "คณิตศาสตร์", q: "ถ้า 3x + 5 = 26 แล้ว x มีค่าเท่าใด", choices: ["5", "7", "9", "10.3"], correct: 1, explain: "3x = 26 - 5 = 21 ดังนั้น x = 21 ÷ 3 = 7" },
+            { subject: "คณิตศาสตร์", q: "วงกลมมีรัศมียาว 7 เซนติเมตร จะมีพื้นที่ประมาณเท่าใด (π ≈ 22/7)", choices: ["44 ตร.ซม.", "77 ตร.ซม.", "154 ตร.ซม.", "308 ตร.ซม."], correct: 2, explain: "พื้นที่วงกลม = πr² = (22/7) × 7 × 7 = 154 ตารางเซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "จำนวนเฉพาะที่อยู่ระหว่าง 20 ถึง 30 มีกี่จำนวน", choices: ["1 จำนวน", "2 จำนวน", "3 จำนวน", "4 จำนวน"], correct: 1, explain: "จำนวนเฉพาะระหว่าง 20–30 มี 2 จำนวน คือ 23 และ 29" },
+            { subject: "คณิตศาสตร์", q: "กล่องทรงสี่เหลี่ยมมุมฉากกว้าง 5 ซม. ยาว 8 ซม. สูง 4 ซม. มีปริมาตรเท่าใด", choices: ["80 ลบ.ซม.", "120 ลบ.ซม.", "160 ลบ.ซม.", "200 ลบ.ซม."], correct: 2, explain: "ปริมาตร = กว้าง × ยาว × สูง = 5 × 8 × 4 = 160 ลูกบาศก์เซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "อัตราส่วนของเงิน อ. ต่อ บ. เป็น 3 : 5 ถ้า บ. มีเงิน 250 บาท อ. มีเงินกี่บาท", choices: ["120 บาท", "150 บาท", "180 บาท", "416.67 บาท"], correct: 1, explain: "1 ส่วน = 250 ÷ 5 = 50 บาท ดังนั้น อ. มี 3 × 50 = 150 บาท" },
+            { subject: "คณิตศาสตร์", q: "ค่าเฉลี่ยของ 12, 15, 18, 21 และ 24 คือข้อใด", choices: ["16", "17", "18", "19"], correct: 2, explain: "ผลรวม = 90 หารด้วย 5 จำนวน ได้ค่าเฉลี่ย 18" },
+            { subject: "คณิตศาสตร์", q: "ซื้อสมุดมา 12 เล่ม ราคา 180 บาท หากซื้อ 20 เล่มในราคาเท่ากัน จะต้องจ่ายกี่บาท", choices: ["240 บาท", "270 บาท", "300 บาท", "360 บาท"], correct: 2, explain: "สมุดเล่มละ 180 ÷ 12 = 15 บาท ซื้อ 20 เล่ม = 20 × 15 = 300 บาท" },
+            { subject: "คณิตศาสตร์", q: "เศษส่วนใดมีค่ามากที่สุด", choices: ["2/3", "3/5", "5/8", "7/12"], correct: 0, explain: "2/3 ≈ 0.667, 3/5 = 0.60, 5/8 = 0.625, 7/12 ≈ 0.583 ดังนั้น 2/3 มากที่สุด" },
+            { subject: "คณิตศาสตร์", q: "รูปสามเหลี่ยมฐานยาว 10 ซม. สูง 6 ซม. มีพื้นที่กี่ตารางเซนติเมตร", choices: ["16 ตร.ซม.", "30 ตร.ซม.", "60 ตร.ซม.", "120 ตร.ซม."], correct: 1, explain: "พื้นที่สามเหลี่ยม = 1/2 × ฐาน × สูง = 0.5 × 10 × 6 = 30 ตารางเซนติเมตร" },
+            { subject: "คณิตศาสตร์", q: "จำนวนใดหารด้วย 9 ลงตัว", choices: ["1,234", "2,457", "3,145", "5,114"], correct: 1, explain: "ผลบวกเลขโดดของ 2,457 คือ 2 + 4 + 5 + 7 = 18 ซึ่งหารด้วย 9 ลงตัว" },
+            { subject: "คณิตศาสตร์", q: "เข็มยาวของนาฬิกาเคลื่อนที่จากเลข 12 ไปยังเลข 3 คิดเป็นมุมกี่องศา", choices: ["30°", "45°", "60°", "90°"], correct: 3, explain: "1 ช่องใหญ่ = 30° เคลื่อนที่ 3 ช่อง = 3 × 30° = 90°" },
+            { subject: "คณิตศาสตร์", q: "ผลบวกของจำนวนคู่บวก 5 จำนวนแรก คือข้อใด", choices: ["20", "25", "30", "40"], correct: 2, explain: "จำนวนคู่บวก 5 จำนวนแรกคือ 2 + 4 + 6 + 8 + 10 = 30" },
+
+            // ==================== พื้นฐานวิทยาศาสตร์ (20 ข้อ) ====================
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "ส่วนใดของพืชทำหน้าที่สังเคราะห์ด้วยแสงเป็นหลัก", choices: ["ราก", "ลำต้น", "ใบ", "ดอก"], correct: 2, explain: "ใบมีคลอโรฟิลล์ช่วยดูดซับพลังงานแสงเพื่อสร้างอาหาร (สังเคราะห์ด้วยแสง)" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "แก๊สใดที่พืชใช้เป็นวัตถุดิบในการสังเคราะห์ด้วยแสง", choices: ["ออกซิเจน", "คาร์บอนไดออกไซด์", "ไนโตรเจน", "ไฮโดรเจน"], correct: 1, explain: "พืชดูดแก๊สคาร์บอนไดออกไซด์ร่วมกับน้ำและแสง เพื่อสร้างน้ำตาลและคายแก๊สออกซิเจน" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "สัตว์ในข้อใดเป็นสัตว์เลือดอุ่นและเลี้ยงลูกด้วยนม", choices: ["ค้างคาว", "จระเข้", "กบ", "ปลาฉลาม"], correct: 0, explain: "ค้างคาวเป็นสัตว์เลี้ยงลูกด้วยนมชนิดเดียวที่บินได้จริง ส่วนจระเข้ กบ และปลาฉลามเป็นสัตว์เลือดเย็น" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การเปลี่ยนสถานะจากของเหลวเป็นแก๊สที่ผิวหน้าของของเหลวเรียกว่าอะไร", choices: ["การหลอมเหลว", "การระเหย", "การควบแน่น", "การระเหิด"], correct: 1, explain: "การระเหยเกิดขึ้นช้าๆ ที่ผิวหน้าของของเหลวที่อุณหภูมิใดๆ" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การเปลี่ยนสถานะจากของแข็งเป็นแก๊สโดยไม่ผ่านของเหลวเรียกว่าอะไร", choices: ["การระเหิด", "การแข็งตัว", "การควบแน่น", "การละลาย"], correct: 0, explain: "ตัวอย่างการระเหิด เช่น ลูกเหม็น หรือน้ำแข็งแห้ง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "แรงโน้มถ่วงของโลกมีทิศทางไปทางใด", choices: ["ขึ้นด้านบน", "เข้าสู่จุดศูนย์กลางโลก", "ไปทางทิศเหนือ", "ไปทางทิศตะวันออก"], correct: 1, explain: "แรงโน้มถ่วงดึงวัตถุเข้าหาจุดศูนย์กลางของโลก ทำให้วัตถุตกลงสู่พื้น" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "เสียงเดินทางผ่านตัวกลางใดได้เร็วที่สุด", choices: ["อากาศ", "น้ำ", "เหล็ก", "สุญญากาศ"], correct: 2, explain: "เสียงอาศัยตัวกลางและเดินทางผ่านของแข็ง (เช่น เหล็ก) ได้เร็วกว่าของเหลวและแก๊ส" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "อวัยวะใดทำหน้าที่สูบฉีดเลือดไปเลี้ยงทั่วร่างกาย", choices: ["ปอด", "หัวใจ", "ตับ", "ไต"], correct: 1, explain: "หัวใจทำหน้าที่สูบฉีดเลือดผ่านหลอดเลือดไปทั่วร่างกาย" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การเกิดกลางวันและกลางคืนเกิดจากปรากฏการณ์ใด", choices: ["โลกโคจรรอบดวงอาทิตย์", "โลกหมุนรอบตัวเอง", "ดวงจันทร์โคจรรอบโลก", "แกนโลกเอียง"], correct: 1, explain: "โลกหมุนรอบตัวเอง 1 รอบใช้เวลาประมาณ 24 ชั่วโมง ทำให้เกิดกลางวันและกลางคืน" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "วัสดุใดเป็นตัวนำความร้อนและตัวนำไฟฟ้าที่ดี", choices: ["ไม้แห้ง", "พลาสติก", "ทองแดง", "ยาง"], correct: 2, explain: "ทองแดงเป็นโลหะที่นำความร้อนและนำไฟฟ้าได้ดี" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "เมฆชนิดใดที่มักทำให้เกิดฝนตกหนักหรือพายุฝนฟ้าคะนอง", choices: ["เมฆเซอร์รัส", "เมฆคิวมูโลนิมบัส", "เมฆสตราตัส", "เมฆเซอร์โรสตราตัส"], correct: 1, explain: "เมฆคิวมูโลนิมบัสมีขนาดใหญ่และสูงมาก มักทำให้เกิดฝนฟ้าคะนอง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "ฟันแท้ชุดแรกของมนุษย์มักเริ่มขึ้นเมื่ออายุประมาณเท่าใด", choices: ["2–3 ปี", "6–7 ปี", "10–12 ปี", "15–18 ปี"], correct: 1, explain: "เด็กมักเริ่มผลัดฟันน้ำนมและมีฟันแท้ชุดแรกขึ้นราวอายุ 6–7 ปี" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การต่อหลอดไฟแบบใดที่เมื่อหลอดหนึ่งขาด อีกหลอดยังสว่างอยู่", choices: ["ต่ออนุกรม", "ต่อขนาน", "ต่อผสมแบบอนุกรมล้วน", "ไม่ต้องใช้สวิตช์"], correct: 1, explain: "การต่อแบบขนานแยกเส้นทางกระแสไฟฟ้า ทำให้หลอดอื่นยังทำงานได้แม้บางหลอดขาด" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "สิ่งมีชีวิตใดจัดเป็นผู้ย่อยสลายอินทรียสารในระบบนิเวศ", choices: ["กวาง", "เห็ดรา", "ผักบุ้ง", "เสือ"], correct: 1, explain: "เห็ดราและแบคทีเรียย่อยสลายซากสิ่งมีชีวิตกลับเป็นแร่ธาตุสู่ดิน" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "หินชนิดใดเกิดจากการเย็นตัวและแข็งตัวของหินหนืด (แมกมา)", choices: ["หินอัคนี", "หินตะกอน", "หินแปร", "หินปูน"], correct: 0, explain: "หินอัคนีเกิดจากการเย็นตัวของแมกมาหรือลาวา เช่น หินแกรนิต หินบะซอลต์" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "สารละลายกรดเมื่อทดสอบด้วยกระดาษลิตมัสสีน้ำเงินจะเปลี่ยนเป็นสีใด", choices: ["สีแดง", "สีน้ำเงิน", "สีม่วง", "ไม่เปลี่ยนสี"], correct: 0, explain: "กรดเปลี่ยนกระดาษลิตมัสจากสีน้ำเงินเป็นสีแดง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "ดาวเคราะห์ดวงใดที่อยู่ใกล้ดวงอาทิตย์มากที่สุด", choices: ["ดาวศุกร์", "ดาวพุธ", "ดาวอังคาร", "ดาวพฤหัสบดี"], correct: 1, explain: "ลำดับดาวเคราะห์ใกล้ดวงอาทิตย์ที่สุดคือ ดาวพุธ ตามด้วยดาวศุกร์ โลก และดาวอังคาร" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "รากแก้วมีลักษณะสำคัญอย่างไร", choices: ["เป็นเส้นฝอยขนาดเท่ากันหมด", "มีรากหลักขนาดใหญ่และแตกแขนงเป็นรากแขนง", "งอกออกจากข้อของลำต้น", "ลอยอยู่บนผิวน้ำเสมอ"], correct: 1, explain: "รากแก้วพบในพืชใบเลี้ยงคู่ มีรากหลักใหญ่โคนโตและค่อยๆ เรียวเล็กลง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "การปรับตัวของกระบองเพชรให้ลดการสูญเสียน้ำคือข้อใด", choices: ["มีใบกว้างและบาง", "เปลี่ยนใบเป็นหนาม", "มีรากตื้นและสั้นมาก", "ลำต้นมีสีซีดขาว"], correct: 1, explain: "หนามของกระบองเพชรคือใบที่เปลี่ยนแปลงเพื่อลดการคายน้ำในที่แห้งแล้ง" },
+            { subject: "พื้นฐานวิทยาศาสตร์", q: "เครื่องมือใดใช้วัดแรง", choices: ["เทอร์มอมิเตอร์", "เครื่องชั่งสปริง", "บารอมิเตอร์", "ไฮโกรมิเตอร์"], correct: 1, explain: "เครื่องชั่งสปริงใช้วัดขนาดของแรงในหน่วยนิวตัน (N)" },
+
+            // ==================== พื้นฐานภาษาอังกฤษ (20 ข้อ: Vocabulary, Grammar, Conversation, Reading & Writing) ====================
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "Which word is closest in meaning to 'diligent'?", choices: ["Lazy", "Hardworking", "Careless", "Angry"], correct: 1, explain: "'Diligent' แปลว่า ขยันหมั่นเพียร มีความหมายใกล้เคียงกับ 'hardworking'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "A person who writes books or stories is an ______.", choices: ["author", "actor", "baker", "pilot"], correct: 0, explain: "'Author' แปลว่า นักเขียนหรือผู้แต่งหนังสือ" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "What is the opposite of 'ancient'?", choices: ["Old", "Modern", "Huge", "Quiet"], correct: 1, explain: "'Ancient' แปลว่า โบราณ คำตรงข้ามคือ 'modern' (สมัยใหม่)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "We go to the ______ to borrow books.", choices: ["library", "bakery", "hospital", "stadium"], correct: 0, explain: "'Library' คือ ห้องสมุด ซึ่งเป็นสถานที่ยืมหรืออ่านหนังสือ" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Vocabulary", q: "Please ______ the lights before you leave the room.", choices: ["turn off", "look up", "give up", "put on"], correct: 0, explain: "'Turn off' แปลว่า ปิด (ไฟ/เครื่องใช้ไฟฟ้า)" },
+
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "She ______ to school every morning by bus.", choices: ["go", "goes", "going", "went"], correct: 1, explain: "ประธานเอกพจน์บุรุษที่ 3 (She) กับเหตุการณ์ประจำ (every morning) ใช้ Present Simple เติม -es เป็น 'goes'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "There aren't ______ apples left in the basket.", choices: ["much", "any", "some", "an"], correct: 1, explain: "ในประโยคปฏิเสธที่มีคำนามพหูพจน์นับได้ (apples) นิยมใช้ 'any'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "Yesterday, we ______ a great movie at home.", choices: ["watch", "watches", "watched", "watching"], correct: 2, explain: "คำบอกเวลา 'Yesterday' ชี้ถึงอดีต จึงใช้รูปอดีต 'watched'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "This bag is ______ than that one.", choices: ["heavy", "heavier", "heaviest", "more heavy"], correct: 1, explain: "การเปรียบเทียบของ 2 สิ่ง ใช้ขั้นกว่า: คำว่า heavy เปลี่ยน y เป็น i แล้วเติม -er เป็น 'heavier'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Grammar", q: "If it rains tomorrow, we ______ indoors.", choices: ["stay", "stayed", "will stay", "staying"], correct: 2, explain: "ประโยคเงื่อนไขแบบที่ 1 (First Conditional) โครงสร้าง If + Present Simple, will + V.1 ใช้ 'will stay'" },
+
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'I have an exam tomorrow.'\nB: '______'", choices: ["Good luck!", "You're welcome.", "Never mind.", "It's my pleasure."], correct: 0, explain: "เมื่อเพื่อนกำลังจะไปสอบ คำอวยพรที่เหมาะสมคือ 'Good luck!' (ขอให้โชคดี!)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'Excuse me, where is the post office?'\nB: '______'", choices: ["I'm fine, thanks.", "It's next to the bank.", "Yes, I do.", "See you later."], correct: 1, explain: "เมื่อถูกถามทาง คำตอบที่ตรงประเด็นคือการบอกตำแหน่ง เช่น 'It's next to the bank.'" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'Thank you so much for your help.'\nB: '______'", choices: ["Don't mention it.", "Help yourself.", "I don't know.", "Take care."], correct: 0, explain: "'Don't mention it.' แปลว่า ไม่เป็นไรเลย ใช้ตอบรับคำขอบคุณ" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'Would you like some orange juice?'\nB: 'Yes, please. ______'", choices: ["I'm full.", "I'm thirsty.", "I'm sleepy.", "I'm busy."], correct: 1, explain: "'I'm thirsty.' แปลว่า ฉันกระหายน้ำ จึงรับน้ำส้มอย่างเหมาะสม" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Conversation", q: "A: 'How often do you exercise?'\nB: '______'", choices: ["Three times a week.", "At 7:00 AM.", "In the park.", "With my brother."], correct: 0, explain: "คำถาม 'How often' ถามความถี่ จึงตอบเป็นจำนวนครั้งต่อช่วงเวลา เช่น 'Three times a week.'" },
+
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Read: 'Tom wakes up at 6:00 a.m., waters his plants, and eats breakfast before walking to school.'\nWhat does Tom do right after waking up?", choices: ["Walks to school", "Waters his plants", "Eats breakfast", "Does homework"], correct: 1, explain: "จากประโยค 'wakes up at 6:00 a.m., waters his plants...' สิ่งที่ทำถัดจากการตื่นนอนคือรดน้ำต้นไม้" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Read: 'The library is open from Monday to Saturday, 9:00 a.m. to 5:00 p.m. It is closed on Sundays.'\nWhen can you NOT visit the library?", choices: ["Monday", "Wednesday", "Saturday", "Sunday"], correct: 3, explain: "ข้อความระบุว่า 'It is closed on Sundays.' (ปิดวันอาทิตย์)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Choose the correctly punctuated sentence.", choices: ["where are you going.", "Where are you going?", "where are you going!", "Where are you going."], correct: 1, explain: "ประโยคคำถามขึ้นต้นด้วยตัวพิมพ์ใหญ่และลงท้ายด้วยเครื่องหมายคำถาม (?)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Arrange these words into a correct sentence: (plays / soccer / every / Amin / evening)", choices: ["Amin plays soccer every evening.", "Plays Amin soccer every evening.", "Amin every evening plays soccer.", "Soccer plays Amin every evening."], correct: 0, explain: "ลำดับประโยคบอกเล่ามาตรฐานคือ ประธาน (Amin) + กริยา (plays) + กรรม (soccer) + บอกเวลา (every evening)" },
+            { subject: "พื้นฐานภาษาอังกฤษ • Reading & Writing", q: "Which sentence is best to conclude a short paragraph about healthy eating?", choices: ["Eating balanced meals every day keeps our body strong.", "I forgot my pencil at home.", "The bus arrived late today.", "Blue is my favorite color."], correct: 0, explain: "ประโยคสรุปที่ดีต้องสอดคล้องกับใจความหลักเรื่องการกินอาหารที่มีประโยชน์เพื่อสุขภาพที่แข็งแรง" },
+
+            // ==================== อิสลามศึกษา (20 ข้อ) ====================
+            { subject: "อิสลามศึกษา", q: "หลักศรัทธาในอิสลาม (อัล-อีมาน) มีทั้งหมดกี่ประการ", choices: ["4 ประการ", "5 ประการ", "6 ประการ", "7 ประการ"], correct: 2, explain: "หลักศรัทธา (อัล-อีมาน) มี 6 ประการ ได้แก่ ศรัทธาต่ออัลลอฮฺ มลาอิกะฮฺ คัมภีร์ เราะซูล วันปรโลก และกฎสภาวะกำหนด" },
+            { subject: "อิสลามศึกษา", q: "หลักปฏิบัติในอิสลาม (อัล-อิสลาม) มีทั้งหมดกี่ประการ", choices: ["4 ประการ", "5 ประการ", "6 ประการ", "8 ประการ"], correct: 1, explain: "รากฐานอิสลามมี 5 ประการ คือ กล่าวปฏิญาณ ละหมาด ซะกาต ถือศีลอดเดือนรอมฎอน และทำฮัจญ์สำหรับผู้มีความสามารถ" },
+            { subject: "อิสลามศึกษา", q: "ละหมาดฟัรดูในแต่ละวันมีกี่เวลา และรวมกี่ร็อกอะฮฺ", choices: ["3 เวลา รวม 15 ร็อกอะฮฺ", "5 เวลา รวม 17 ร็อกอะฮฺ", "5 เวลา รวม 19 ร็อกอะฮฺ", "6 เวลา รวม 17 ร็อกอะฮฺ"], correct: 1, explain: "ละหมาดฟัรดู 5 เวลา ได้แก่ ซุบฮิ (2) ซุฮฺริ (4) อัศริ (4) มัฆริบ (3) อิชาอฺ (4) รวมเป็น 17 ร็อกอะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "ซูเราะฮฺใดที่ต้องอ่านในทุกร็อกอะฮฺของการละหมาด", choices: ["อัล-อิคลาศ", "อัล-ฟาติหะฮฺ", "อัน-นาส", "อัล-ฟะลัก"], correct: 1, explain: "การอ่านซูเราะฮฺอัล-ฟาติหะฮฺเป็นรุก่นหนึ่งของการละหมาด จำเป็นต้องอ่านในทุกร็อกอะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "คำว่า 'วะฎูอฺ' (การอาบน้ำละหมาด) มีจุดประสงค์หลักเพื่ออะไร", choices: ["เพื่อความสวยงามเท่านั้น", "เพื่อชำระล้างหะดัษเล็กก่อนละหมาดหรือจับอัล-กุรอาน", "เพื่อคลายร้อนเพียงอย่างเดียว", "เพื่อใช้แทนการอาบน้ำปกติตลอดไป"], correct: 1, explain: "วะฎูอฺเป็นการชำระล้างสิ่งสกปรก/หะดัษเล็กตามเงื่อนไขศาสนบัญญัติก่อนปฏิบัติศาสนกิจ" },
+            { subject: "อิสลามศึกษา", q: "เดือนใดในปฏิทินฮิจเราะฮฺที่มุสลิมถือศีลอดตลอดทั้งเดือน", choices: ["มุหัรรอม", "รอมฎอน", "เชาวาล", "ซุลฮิจญะฮฺ"], correct: 1, explain: "การถือศีลอดในเดือนรอมฎอนเป็นหนึ่งในหลักปฏิบัติ 5 ประการของอิสลาม" },
+            { subject: "อิสลามศึกษา", q: "ซะกาตฟิฏเราะฮฺจะจ่ายในช่วงเวลาใด", choices: ["ต้นเดือนมุหัรรอม", "ก่อนละหมาดอีดิลฟิฏริ", "ช่วงทำฮัจญ์เท่านั้น", "ทุกสิ้นเดือน"], correct: 1, explain: "ซะกาตฟิฏเราะฮฺจ่ายในเดือนรอมฎอนและต้องให้เสร็จสิ้นก่อนการละหมาดอีดิลฟิฏริ" },
+            { subject: "อิสลามศึกษา", q: "คัมภีร์ที่ประทานแก่ท่านนบีมุหัมมัด ศ็อลลัลลอฮุอะลัยฮิวะซัลลัม คือคัมภีร์ใด", choices: ["อัต-เตารอฮฺ", "อัซ-ซะบูร", "อัล-อินญีล", "อัล-กุรอาน"], correct: 3, explain: "อัล-กุรอานเป็นคัมภีร์สุดท้ายที่ประทานแก่ท่านนบีมุหัมมัด ศ็อลลัลลอฮุอะลัยฮิวะซัลลัม" },
+            { subject: "อิสลามศึกษา", q: "มลาอิกะฮฺองค์ใดมีหน้าที่นำวะฮฺยู (โองการ) มาส่งแก่บรรดานบี", choices: ["ญิบรีล", "มีกาอีน", "อิสรอฟีล", "มาลิก"], correct: 0, explain: "มลาอิกะฮฺญิบรีลมีหน้าที่นำวะฮฺยูจากอัลลอฮฺมาสู่นบีและเราะซูล" },
+            { subject: "อิสลามศึกษา", q: "คำทักทายของมุสลิมเมื่อพบกันคือข้อใด", choices: ["อัลฮัมดุลิลลาฮฺ", "อัสสะลามุอะลัยกุม", "ซุบฮานัลลอฮฺ", "มาชาอัลลอฮฺ"], correct: 1, explain: "การกล่าวสลาม 'อัสสะลามุอะลัยกุม' แปลว่า ขอความสันติสุขจงประสบแด่ท่าน" },
+            { subject: "อิสลามศึกษา", q: "คำว่า 'อัลฮัมดุลิลลาฮฺ' มีความหมายว่าอย่างไร", choices: ["ขออภัยโทษต่ออัลลอฮฺ", "มวลการสรรเสริญเป็นกรรมสิทธิ์ของอัลลอฮฺ", "อัลลอฮฺทรงยิ่งใหญ่ที่สุด", "ด้วยพระนามของอัลลอฮฺ"], correct: 1, explain: "'อัลฮัมดุลิลลาฮฺ' ใช้กล่าวขอบคุณและสรรเสริญอัลลอฮฺในทุกสภาวะ" },
+            { subject: "อิสลามศึกษา", q: "นบีท่านใดเป็นผู้สร้างกะอฺบะฮฺร่วมกับบุตรชาย (ท่านนบีอิสมาอีล)", choices: ["นบีอาดัม", "นบีอิบรอฮีม", "นบีมูซา", "นบีอีซา"], correct: 1, explain: "นบีอิบรอฮีมและนบีอิสมาอีลร่วมกันยกฐานะกะอฺบะฮฺที่นครมักกะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "ข้อใดเป็นการปฏิบัติที่ดีต่อบิดามารดาตามหลักอิสลาม", choices: ["พูดจาอ่อนโยนและเชื่อฟังในสิ่งที่ไม่ฝ่าฝืนอัลลอฮฺ", "ขึ้นเสียงเมื่อไม่พอใจ", "ปล่อยให้ท่านลำบากโดยไม่ดูแล", "ลืมขอดุอาอฺให้ท่าน"], correct: 0, explain: "การกตัญญูต่อบิดามารดาเป็นหน้าที่สำคัญมากในอิสลาม ตราบใดที่ไม่ใช่การฝ่าฝืนอัลลอฮฺ" },
+            { subject: "อิสลามศึกษา", q: "น้ำชนิดใดที่ไม่สามารถนำมาใช้อาบน้ำละหมาด (วะฎูอฺ) ได้", choices: ["น้ำฝน", "น้ำทะเล", "น้ำที่เปลี่ยนสี กลิ่น รส เพราะสิ่งสกปรก (นะญิส)", "น้ำบ่อที่สะอาด"], correct: 2, explain: "น้ำที่ปนเปื้อนนะญิสจนเปลี่ยนลักษณะเป็นน้ำนะญิส ไม่สามารถใช้วะฎูอฺได้" },
+            { subject: "อิสลามศึกษา", q: "วันอีดิลอัฎฮา ตรงกับวันที่เท่าใดของเดือนซุลฮิจญะฮฺ", choices: ["วันที่ 1", "วันที่ 9", "วันที่ 10", "วันที่ 27"], correct: 2, explain: "วันอีดิลอัฎฮาตรงกับวันที่ 10 เดือนซุลฮิจญะฮฺ" },
+            { subject: "อิสลามศึกษา", q: "การกล่าว 'บิสมิลลาฮิรเราะหฺมานิรเราะฮีม' มักใช้ในโอกาสใด", choices: ["เมื่อเริ่มต้นทำสิ่งที่ดีและมีประโยชน์", "เมื่อทำผิดพลาด", "เมื่อเห็นสิ่งน่ากลัว", "เมื่อเสร็จสิ้นการละหมาดเท่านั้น"], correct: 0, explain: "การกล่าวบิสมิลลาฮฺเป็นการขอความจำเริญและความช่วยเหลือจากอัลลอฮฺก่อนเริ่มงาน" },
+            { subject: "อิสลามศึกษา", q: "ข้อใดเป็นมารยาทในการอ่านอัล-กุรอาน", choices: ["มีวะฎูอฺและอ่านด้วยความเคารพนอบน้อม", "อ่านไปเล่นเกมไป", "วางคัมภีร์บนพื้น", "อ่านเร่งรีบไม่เว้นวรรค"], correct: 0, explain: "การอ่านอัล-กุรอานควรอยู่ในสภาพสะอาด (มีวะฎูอฺ) สำรวม และให้เกียรติคัมภีร์" },
+            { subject: "อิสลามศึกษา", q: "สัตบุรุษ (ศอดดีก) หมายถึงผู้มีคุณลักษณะเด่นด้านใด", choices: ["ความซื่อสัตย์จริงใจ", "ความโอ้อวด", "ความโกรธง่าย", "ความขี้เกียจ"], correct: 0, explain: "'ศิดดึก' มาจากรากศัพท์ที่แปลว่า ความสัตย์จริงและความซื่อตรง" },
+            { subject: "อิสลามศึกษา", q: "เมื่อมุสลิมกล่าว 'อัสสะลามุอะลัยกุม' ผู้รับฟังควรตอบอย่างไร", choices: ["วะอะลัยกุมุสสะลาม", "อินนาลิลลาฮฺ", "อัสตัฆฟิรุลลาฮฺ", "ซุบฮานัลลอฮฺ"], correct: 0, explain: "ผู้รับสลามควรตอบรับด้วยคำว่า 'วะอะลัยกุมุสสะลาม' (และขอความสันติสุขจงประสบแด่ท่านเช่นกัน)" },
+            { subject: "อิสลามศึกษา", q: "การบริจาคทานด้วยความสมัครใจโดยไม่หวังสิ่งตอบแทนจากมนุษย์เรียกว่าอะไร", choices: ["ศอดะเกาะฮฺ", "ฟิตรียะฮฺ", "มุอัลลัฟ", "ตะยัมมุม"], correct: 0, explain: "'ศอดะเกาะฮฺ' คือการบริจาคทานเพื่อหวังความโปรดปรานจากอัลลอฮฺ รวมถึงคำพูดดีๆ หรือการช่วยเหลือผู้อื่นด้วย" }
+        ];
+
+        const shamilLabels = ["ก", "ข", "ค", "ง"];
+        let shamilActiveSubject = "all";
+        let shamilFilteredList = shamilQuestions.map((item, idx) => ({ ...item, globalIndex: idx }));
+        let shamilCurrentPos = 0;
+        const shamilSolvedSet = new Set();
+        const shamilWrongAttemptMap = {};
+
+        const shamilFilterBar = document.getElementById("shamil-filterBar");
+        const shamilProgressText = document.getElementById("shamil-progressText");
+        const shamilCurrentIndexLabel = document.getElementById("shamil-currentIndexLabel");
+        const shamilProgressFill = document.getElementById("shamil-progressFill");
+        const shamilQNumber = document.getElementById("shamil-qNumber");
+        const shamilQSubject = document.getElementById("shamil-qSubject");
+        const shamilQText = document.getElementById("shamil-qText");
+        const shamilChoicesBox = document.getElementById("shamil-choicesBox");
+        const shamilFeedbackBox = document.getElementById("shamil-feedbackBox");
+        const shamilPrevBtn = document.getElementById("shamil-prevBtn");
+        const shamilNextBtn = document.getElementById("shamil-nextBtn");
+        const shamilSummaryCard = document.getElementById("shamil-summaryCard");
+        const shamilRestartBtn = document.getElementById("shamil-restartBtn");
+
+        function updateShamilProgress() {
+            const total = shamilQuestions.length;
+            const done = shamilSolvedSet.size;
+            const pct = Math.round((done / total) * 100);
+            shamilProgressText.textContent = `ผ่านแล้ว ${done} / ${total} ข้อ (${pct}%)`;
+            shamilProgressFill.style.width = `${pct}%`;
+            shamilCurrentIndexLabel.textContent = `ข้อที่ ${shamilCurrentPos + 1} จาก ${shamilFilteredList.length}`;
+
+            if (done === total) {
+                shamilSummaryCard.classList.add("show");
+            }
+        }
+
+        function renderShamilQuestion() {
+            const item = shamilFilteredList[shamilCurrentPos];
+            const isSolved = shamilSolvedSet.has(item.globalIndex);
+            const triedWrong = shamilWrongAttemptMap[item.globalIndex] || new Set();
+
+            shamilQNumber.textContent = `ข้อที่ ${shamilCurrentPos + 1} (ลำดับรวม #${item.globalIndex + 1})`;
+            shamilQSubject.textContent = item.subject;
+            shamilQText.textContent = item.q;
+            shamilChoicesBox.innerHTML = "";
+            shamilFeedbackBox.className = "feedback-box";
+            shamilFeedbackBox.style.display = "none";
+            shamilFeedbackBox.innerHTML = "";
+
+            item.choices.forEach((choiceText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "choice-btn";
+                btn.innerHTML = `<span class="choice-label">${shamilLabels[idx]}</span><span>${choiceText}</span>`;
+
+                if (isSolved && idx === item.correct) {
+                    btn.classList.add("correct");
+                    btn.disabled = true;
+                } else if (isSolved) {
+                    btn.disabled = true;
+                } else if (triedWrong.has(idx)) {
+                    btn.classList.add("wrong");
+                }
+
+                btn.addEventListener("click", () => handleShamilSelect(idx, btn));
+                shamilChoicesBox.appendChild(btn);
+            });
+
+            if (isSolved) {
+                shamilFeedbackBox.className = "feedback-box success";
+                shamilFeedbackBox.style.display = "block";
+                shamilFeedbackBox.innerHTML = `<strong>✅ ถูกต้อง!</strong><br>${item.explain}`;
+            } else if (triedWrong.size > 0) {
+                shamilFeedbackBox.className = "feedback-box error";
+                shamilFeedbackBox.style.display = "block";
+                shamilFeedbackBox.innerHTML = `<strong>❌ ยังไม่ถูกต้อง ลองใหม่อีกครั้งนะ!</strong><br>เลือกตัวเลือกอื่นเพื่อทบทวนคำตอบครับ`;
+            }
+
+            shamilPrevBtn.disabled = shamilCurrentPos === 0;
+            shamilNextBtn.disabled = shamilCurrentPos === shamilFilteredList.length - 1;
+            updateShamilProgress();
+        }
+
+        function handleShamilSelect(choiceIdx, clickedBtn) {
+            const item = shamilFilteredList[shamilCurrentPos];
+            if (choiceIdx === item.correct) {
+                shamilSolvedSet.add(item.globalIndex);
+                const allBtns = shamilChoicesBox.querySelectorAll(".choice-btn");
+                allBtns.forEach((b, idx) => {
+                    b.disabled = true;
+                    if (idx === item.correct) {
+                        b.classList.remove("wrong");
+                        b.classList.add("correct");
+                    }
+                });
+                shamilFeedbackBox.className = "feedback-box success";
+                shamilFeedbackBox.style.display = "block";
+                shamilFeedbackBox.innerHTML = `<strong>✅ ถูกต้อง!</strong><br>${item.explain}`;
+                updateShamilProgress();
+            } else {
+                if (!shamilWrongAttemptMap[item.globalIndex]) {
+                    shamilWrongAttemptMap[item.globalIndex] = new Set();
+                }
+                shamilWrongAttemptMap[item.globalIndex].add(choiceIdx);
+                clickedBtn.classList.add("wrong");
+                shamilFeedbackBox.className = "feedback-box error";
+                shamilFeedbackBox.style.display = "block";
+                shamilFeedbackBox.innerHTML = `<strong>❌ คำตอบนี้ยังไม่ถูก ลองใหม่อีกครั้งครับ!</strong><br>ตรวจสอบเงื่อนไขหรือคำศัพท์ในโจทย์อีกครั้งแล้วเลือกใหม่ได้เลย`;
+            }
+        }
+
+        shamilFilterBar.addEventListener("click", (e) => {
+            const btn = e.target.closest(".filter-btn");
+            if (!btn) return;
+            shamilActiveSubject = btn.dataset.subject;
+            shamilFilterBar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            shamilFilteredList = shamilQuestions
+                .map((item, idx) => ({ ...item, globalIndex: idx }))
+                .filter((item) => {
+                    if (shamilActiveSubject === "all") return true;
+                    if (shamilActiveSubject === "พื้นฐานภาษาอังกฤษ") {
+                        return item.subject.startsWith("พื้นฐานภาษาอังกฤษ");
+                    }
+                    return item.subject === shamilActiveSubject;
+                });
+
+            shamilCurrentPos = 0;
+            renderShamilQuestion();
+        });
+
+        shamilPrevBtn.addEventListener("click", () => {
+            if (shamilCurrentPos > 0) {
+                shamilCurrentPos--;
+                renderShamilQuestion();
+            }
+        });
+
+        shamilNextBtn.addEventListener("click", () => {
+            if (shamilCurrentPos < shamilFilteredList.length - 1) {
+                shamilCurrentPos++;
+                renderShamilQuestion();
+            }
+        });
+
+        shamilRestartBtn.addEventListener("click", () => {
+            shamilSolvedSet.clear();
+            Object.keys(shamilWrongAttemptMap).forEach((k) => delete shamilWrongAttemptMap[k]);
+            shamilSummaryCard.classList.remove("show");
+            shamilCurrentPos = 0;
+            renderShamilQuestion();
+        });
+
+        renderShamilQuestion();
+    </script>
+</body>
+</html>
